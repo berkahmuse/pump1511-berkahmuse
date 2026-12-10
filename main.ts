@@ -74,8 +74,8 @@ function sellSignals(state: BotState, batch: Batch): OrderInput[] {
     const gain = p / m.paid - 1;
     const fadeFromBest = m.best > 0 ? p / m.best - 1 : 0;
     const exit =
-      gain >= 0.24 ||                       // bounce target reached
-      gain <= -0.15 ||                      // thesis wrong, cut
+      gain >= 0.18 ||                       // bounce target reached
+      gain <= -0.12 ||                      // thesis wrong, cut
       (gain >= 0.12 && fadeFromBest <= -0.09) || // protect a working bounce
       heldSlots > 1000 ||                   // bounces are quick or absent
       (heldSlots > 350 && gain < -0.04);
@@ -109,15 +109,15 @@ function buySignal(state: BotState, batch: Batch): OrderInput[] {
     if (tr.prints < (desperate ? 25 : 40)) return;
     if (tr.high < tr.open * (desperate ? 1.5 : 1.9)) return; // must have run first
     const drawdown = 1 - tr.spot / tr.high;
-    if (drawdown < (desperate ? 0.26 : 0.35) || drawdown > 0.68) return;
+    if (drawdown < (desperate ? 0.30 : 0.42) || drawdown > 0.62) return;
     if (tr.spot < tr.lowAfterHigh * 1.035) return; // lifting off the low
     if (tr.spot < tr.ema * 0.99) return; // short trend no longer collapsing
     const realSol = Number(curve.real_quote_reserves) / LAMPORTS;
-    if (realSol < (desperate ? 2.5 : 4)) return;
+    if (realSol < (desperate ? 3 : 6)) return;
     let buySol = 0;
     let sellSol = 0;
     for (const r of tr.recent) { if (r.buy) buySol += r.sol; else sellSol += r.sol; }
-    if (buySol + sellSol <= 0 || buySol / (buySol + sellSol) < 0.52) return;
+    if (buySol + sellSol <= 0 || buySol / (buySol + sellSol) < 0.58) return;
     const cap = (state.maxBuyLamports(mint) * 95n) / 100n;
     const stake = cap < TICKET ? cap : TICKET;
     if (stake < FLOOR_TICKET || stake > state.freeCashLamports() / 5n) return;

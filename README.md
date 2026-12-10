@@ -13,12 +13,12 @@ No real funds are traded.
 Mean-reversion dip-buying, gated by liquidity and stabilisation:
 
 - Tracks each curve's open, high, post-peak low, EMA, recent buy/sell flow and prints.
-- Buys only coins that first ran at least ~1.9x, then dumped 35-68% from the high,
-  still hold at least ~4 SOL of real reserve, and show stabilisation: price lifting
+- Buys only coins that first ran at least ~1.9x, then dumped 42-62% from the high,
+  still hold at least ~6 SOL of real reserve, and show stabilisation: price lifting
   at least 3.5% off the post-peak low, EMA no longer collapsing, recent flow buy-heavy.
 - 0.09 SOL tickets (capped by the 1%-of-reserve order rule), at most 4 open
   positions, at most 36 buys, never the same coin twice — fees punish churn.
-- Exits at a +24% bounce target, a -15% stop, a fade guard after +12%, or a
+- Exits at a +18% bounce target, a -12% stop, a fade guard after +12%, or a
   1000-slot time stop; bounces are quick or absent.
 - Late in the window, if the 20-coin guardrail is still owed, thresholds ease.
 - Fully deterministic: no clock, no randomness, no network.
